@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="pa">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QR Poster — Chardikalah</title>
+<meta name="robots" content="noindex">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
+<style>
+  @page { size: A4; margin: 0; }
+  body { margin: 0; font-family: "Noto Sans Gurmukhi", system-ui, sans-serif; background: #ddd; }
+  .tip { max-width: 210mm; margin: 12px auto; font-size: 15px; background: #fff4d6; padding: 12px 16px; border-radius: 8px; }
+  .page { width: 210mm; height: 297mm; margin: 0 auto 24px; background: #123d24; color: #fff; display: flex; flex-direction: column;
+    align-items: center; justify-content: center; text-align: center; padding: 18mm; box-sizing: border-box; }
+  h1 { font-size: 64px; margin: 0; line-height: 1.1; }
+  .en { letter-spacing: .3em; color: #e0a526; font-weight: 700; margin: 6px 0 14mm; }
+  .qr { background: #fff; padding: 8mm; border-radius: 8mm; border: 3mm solid #e0a526; }
+  .qr img, .qr svg { width: 110mm; height: 110mm; display: block; }
+  .cta { font-size: 46px; font-weight: 700; margin: 12mm 0 4mm; }
+  .sub { font-size: 24px; color: #d6e8d9; margin: 0; }
+  .items { font-size: 28px; margin-top: 10mm; color: #e0a526; font-weight: 700; }
+  .ph { font-size: 22px; margin-top: 6mm; }
+  @media print { body { background: none; } .tip { display: none; } .page { margin: 0; } }
+</style>
+</head>
+<body>
+<div class="tip">ਛਾਪਣ ਲਈ: Ctrl+P / Share → Print. QR code ਇਸ ਵੈੱਬਸਾਈਟ ਦਾ ਪਤਾ ਆਪੇ ਲੈਂਦਾ ਹੈ। &nbsp;|&nbsp; To print: Ctrl+P. The QR code points at this website's address automatically — open this page from the live site, not from your computer's files.</div>
+<div class="page">
+  <h1>ਚੜ੍ਹਦੀ ਕਲਾ</h1>
+  <div class="en">ENTERPRISES</div>
+  <div class="qr" id="qr"></div>
+  <div class="cta">📱 ਸਕੈਨ ਕਰੋ, ਆਰਡਰ ਕਰੋ</div>
+  <p class="sub">Scan to order on WhatsApp — milkmen, dairies, halwais</p>
+  <div class="items">ਦੁੱਧ · ਪਨੀਰ · ਦਹੀਂ · ਲੱਸੀ · ਦੇਸੀ ਘਿਓ</div>
+  <div class="ph" id="ph"></div>
+</div>
+<script src="config.js"></script>
+<script>
+  var url = location.href.replace(/poster\.html.*$/, "") + "?src=qr";
+  var q = qrcode(0, "M"); q.addData(url); q.make();
+  document.getElementById("qr").innerHTML = q.createSvgTag({ cellSize: 8, margin: 0, scalable: true });
+  document.getElementById("ph").textContent = "📞 " + window.CK_CONFIG.phones.join(" · ");
+</script>
+</body>
+</html>
